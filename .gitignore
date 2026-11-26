@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.token
+
+# Data, caches, weights and run outputs (weights live on the Hugging Face Hub)
+data/
+runs/
+outputs/
+hf_release/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.mp4
+Mars_*/
+mars_raw/
+mars_1024/

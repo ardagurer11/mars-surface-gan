@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mars-surface-gan"
+version = "1.0.0"
+description = "A 141M-parameter WGAN-GP that generates 512x512 Mars surface images and looping latent-walk videos, trained on Curiosity Mastcam photos."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Arda Gurer" }]
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "torchvision",
+    "huggingface_hub>=0.20",
+    "safetensors",
+    "numpy",
+    "scipy",
+    "pillow",
+    "tqdm",
+    "imageio>=2.30",
+    "imageio-ffmpeg",
+]
+
+[project.optional-dependencies]
+train = ["matplotlib"]
+dataset = ["requests"]
+dev = ["pytest"]
+
+[project.scripts]
+mars-generate = "mars_gan.cli.generate:main"
+mars-video = "mars_gan.cli.video:main"
+mars-prepare = "mars_gan.cli.prepare:main"
+mars-train = "mars_gan.cli.train:main"
+mars-export = "mars_gan.cli.export:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
