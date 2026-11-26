@@ -5,11 +5,12 @@ It generates endless 512×512 Martian ground (sand, layered bedrock, pebbles and
 
 <p align="center">
   <img src="assets/loop.gif" width="360" alt="Looping video drifting through generated Mars terrain">
+  <br><em>Hand-picked loop: <code>mars-video --frames 100 --keyframes 4 --seed 207</code></em>
 </p>
 
 <p align="center">
   <img src="assets/samples_grid.jpg" width="80%" alt="Sixteen generated Mars surface images">
-  <br><em>Sixteen samples from <code>mars-generate -n 16 --seed 0</code>, not cherry-picked.</em>
+  <br><em>Sixteen hand-picked samples. Each is <code>mars-generate -n 1 --seed &lt;seed&gt;</code> with the seeds listed in <code>scripts/make_readme_assets.py</code>. The real-vs-generated comparison below is not hand-picked.</em>
 </p>
 
 **Weights:** [huggingface.co/ardagurer/mars_surface_wgan_gp](https://huggingface.co/ardagurer/mars_surface_wgan_gp) (downloaded automatically on first use)
@@ -61,6 +62,7 @@ Those latents are redrawn automatically. Pass `--keep-blown-out` to turn this of
 
 <p align="center">
   <img src="assets/real_vs_generated.jpg" width="95%" alt="Real Mastcam training views above generated images">
+  <br><em>Random training views and random samples (<code>mars-generate -n 5 --seed 3</code>).</em>
 </p>
 
 ## Looping videos

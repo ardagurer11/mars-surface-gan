@@ -20,6 +20,13 @@ from mars_gan.video import write_video
 
 ASSETS = os.path.join(os.path.dirname(__file__), "..", "assets")
 
+# Hand-picked from seeds 0-127; each image is `mars-generate -n 1 --seed <seed>`.
+GALLERY_SEEDS = [25, 42, 50, 102, 29, 90, 2, 9, 118, 126, 115, 49, 22, 72, 116, 71]
+# Hand-picked from loop seeds 100-107 and 200-223; `mars-video --frames 100 --keyframes 4 --seed 207`.
+# The loop is seamless, so the GIF starts at LOOP_START, its strongest frame (GitHub shows frame 0 as the preview).
+LOOP_SEED = 207
+LOOP_START = 39
+
 
 def font(size, bold=False):
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
@@ -104,7 +111,7 @@ def save_jpg(im, name):
 
 
 def make_samples(gan):
-    images = gan.generate(16, seed=0)
+    images = [gan.generate(1, seed=s)[0] for s in GALLERY_SEEDS]
     save_jpg(tile(images, 4, 256, gap=4), "samples_grid.jpg")
 
 
@@ -133,7 +140,9 @@ def make_interpolation(gan, rows=3, steps=7):
 
 
 def make_loop(gan):
-    frames = gan.video_frames(num_frames=100, num_keyframes=4, seed=4)
+    frames = gan.video_frames(num_frames=100, num_keyframes=4, seed=LOOP_SEED)
+    frames = list(frames)
+    frames = frames[LOOP_START:] + frames[:LOOP_START]
     frames = [np.asarray(Image.fromarray(f).resize((240, 240), Image.LANCZOS)) for f in frames]
     path = os.path.join(ASSETS, "loop.gif")
     write_video(frames, path, fps=20)
